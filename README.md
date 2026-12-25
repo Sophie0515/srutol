@@ -2,7 +2,6 @@
 
 IT 110 Final Project by **Sophie P. Rutol** (4th Year, BS Information
 Systems)
-Hosted app: [paste your .laravel.cloud link here]
 
 ## Built with
 

@@ -32,9 +32,13 @@ function sendAnother() {
 <template>
     <div class="mx-auto max-w-xl text-center">
         <h2 class="text-2xl font-bold">Contact</h2>
-        <p class="mt-1 text-gray-400">Send me a message here and I will reply soon.</p>
+        <p class="mt-1 text-gray-400">
+            Send me a message here and I will reply soon.
+        </p>
 
-        <div class="mt-6 rounded-xl border border-white/10 bg-zinc-950 p-6 text-left">
+        <div
+            class="mt-6 rounded-xl border border-white/10 bg-zinc-950 p-6 text-left"
+        >
             <!-- After sending: thank-you box -->
             <div v-if="sent" class="text-center">
                 <p class="font-medium">✅ Thank you! Your message was sent.</p>
@@ -48,7 +52,13 @@ function sendAnother() {
             </div>
 
             <!-- The form (FormKit) -->
-            <FormKit v-else id="contact-form" type="form" :actions="false" @submit="sendMessage">
+            <FormKit
+                v-else
+                id="contact-form"
+                type="form"
+                :actions="false"
+                @submit="sendMessage"
+            >
                 <FormKit
                     v-model="form.name"
                     type="text"

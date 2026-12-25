@@ -23,7 +23,9 @@ type Message = {
 const props = defineProps<{ messages: Message[] }>();
 
 // Count the messages that are not read yet
-const unreadCount = computed(() => props.messages.filter((m) => !m.is_read).length);
+const unreadCount = computed(
+    () => props.messages.filter((m) => !m.is_read).length,
+);
 
 // Mark a message as read (PATCH /inbox/{id}/read)
 function markAsRead(message: Message) {
@@ -32,7 +34,10 @@ function markAsRead(message: Message) {
 
 // Turn the date into "Dec 23, 2026, 7:21 PM"
 function formatDate(date: string) {
-    return new Date(date).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' });
+    return new Date(date).toLocaleString('en-US', {
+        dateStyle: 'medium',
+        timeStyle: 'short',
+    });
 }
 </script>
 
@@ -44,11 +49,15 @@ function formatDate(date: string) {
             <h1 class="text-2xl font-bold">Inbox</h1>
             <p class="text-sm text-muted-foreground">
                 Messages from your public portfolio. Unread:
-                <span class="font-semibold text-pink-500">{{ unreadCount }}</span>
+                <span class="font-semibold text-pink-500">{{
+                    unreadCount
+                }}</span>
             </p>
         </div>
 
-        <p v-if="messages.length === 0" class="text-muted-foreground">No messages yet.</p>
+        <p v-if="messages.length === 0" class="text-muted-foreground">
+            No messages yet.
+        </p>
 
         <div
             v-for="message in messages"
@@ -58,13 +67,23 @@ function formatDate(date: string) {
         >
             <div class="flex flex-wrap items-center gap-2">
                 <p class="font-semibold">{{ message.name }}</p>
-                <span v-if="message.is_read" class="rounded-full border px-2 py-0.5 text-xs">Read</span>
-                <span v-else class="rounded-full bg-pink-500 px-2 py-0.5 text-xs text-white">New</span>
+                <span
+                    v-if="message.is_read"
+                    class="rounded-full border px-2 py-0.5 text-xs"
+                    >Read</span
+                >
+                <span
+                    v-else
+                    class="rounded-full bg-pink-500 px-2 py-0.5 text-xs text-white"
+                    >New</span
+                >
             </div>
             <p class="text-sm text-muted-foreground">{{ message.email }}</p>
             <p class="my-3 whitespace-pre-line">{{ message.message }}</p>
             <div class="flex items-center justify-between">
-                <span class="text-xs text-muted-foreground">{{ formatDate(message.created_at) }}</span>
+                <span class="text-xs text-muted-foreground">{{
+                    formatDate(message.created_at)
+                }}</span>
                 <button
                     v-if="!message.is_read"
                     class="rounded-md bg-pink-500 px-3 py-1.5 text-sm text-white hover:bg-pink-400"

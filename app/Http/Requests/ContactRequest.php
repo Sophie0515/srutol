@@ -12,7 +12,11 @@ class ContactRequest extends FormRequest
         return true;
     }
 
-    // Validation rules for the contact form
+    /**
+     * Validation rules for the contact form.
+     *
+     * @return array<string, array<int, string>>
+     */
     public function rules(): array
     {
         return [

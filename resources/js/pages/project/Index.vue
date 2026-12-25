@@ -88,7 +88,11 @@ function deleteProject(project: Project) {
 
 // Turn "2026-12-23T..." into "Dec 23, 2026"
 function formatDate(date: string) {
-    return new Date(date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    return new Date(date).toLocaleDateString('en-US', {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric',
+    });
 }
 </script>
 
@@ -97,10 +101,14 @@ function formatDate(date: string) {
 
     <div class="flex flex-col gap-6 p-4 md:p-6">
         <!-- PAGE HEADER -->
-        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div
+            class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
+        >
             <div>
                 <h1 class="text-2xl font-bold">Manage Projects</h1>
-                <p class="text-sm text-muted-foreground">Projects you save here appear on your public portfolio.</p>
+                <p class="text-sm text-muted-foreground">
+                    Projects you save here appear on your public portfolio.
+                </p>
             </div>
             <button
                 v-if="!showForm"
@@ -126,7 +134,9 @@ function formatDate(date: string) {
                     name="title"
                     label="Title"
                     validation="required"
-                    :validation-messages="{ required: 'Please enter a project title.' }"
+                    :validation-messages="{
+                        required: 'Please enter a project title.',
+                    }"
                     :errors="form.errors.title ? [form.errors.title] : []"
                 />
 
@@ -135,7 +145,9 @@ function formatDate(date: string) {
                     type="textarea"
                     name="description"
                     label="Description"
-                    :errors="form.errors.description ? [form.errors.description] : []"
+                    :errors="
+                        form.errors.description ? [form.errors.description] : []
+                    "
                 />
 
                 <FormKit
@@ -144,7 +156,14 @@ function formatDate(date: string) {
                     name="category"
                     label="Category"
                     placeholder="Choose a category"
-                    :options="['Web App', 'Web Design', 'Mobile', 'Game Dev', 'School Project', 'Other']"
+                    :options="[
+                        'Web App',
+                        'Web Design',
+                        'Mobile',
+                        'Game Dev',
+                        'School Project',
+                        'Other',
+                    ]"
                     :errors="form.errors.category ? [form.errors.category] : []"
                 />
 
@@ -154,7 +173,9 @@ function formatDate(date: string) {
                     name="project_url"
                     label="Project Link (optional)"
                     validation="url"
-                    :errors="form.errors.project_url ? [form.errors.project_url] : []"
+                    :errors="
+                        form.errors.project_url ? [form.errors.project_url] : []
+                    "
                 />
 
                 <div class="flex gap-2">
@@ -163,15 +184,25 @@ function formatDate(date: string) {
                         class="rounded-md bg-pink-500 px-4 py-2 text-sm font-medium text-white hover:bg-pink-400 disabled:opacity-50"
                         :disabled="form.processing"
                     >
-                        {{ editingId === null ? 'Save Project' : 'Save Changes' }}
+                        {{
+                            editingId === null ? 'Save Project' : 'Save Changes'
+                        }}
                     </button>
-                    <button type="button" class="rounded-md border px-4 py-2 text-sm" @click="closeForm">Cancel</button>
+                    <button
+                        type="button"
+                        class="rounded-md border px-4 py-2 text-sm"
+                        @click="closeForm"
+                    >
+                        Cancel
+                    </button>
                 </div>
             </FormKit>
         </div>
 
         <!-- LIST: all saved projects -->
-        <p v-if="projects.length === 0" class="text-muted-foreground">No projects yet. Click "Add project" to create one.</p>
+        <p v-if="projects.length === 0" class="text-muted-foreground">
+            No projects yet. Click "Add project" to create one.
+        </p>
 
         <div
             v-for="project in projects"
@@ -181,15 +212,25 @@ function formatDate(date: string) {
             <div>
                 <div class="flex flex-wrap items-center gap-2">
                     <p class="font-semibold">{{ project.title }}</p>
-                    <span v-if="project.category" class="rounded-full bg-pink-500/15 px-2 py-0.5 text-xs text-pink-500">
+                    <span
+                        v-if="project.category"
+                        class="rounded-full bg-pink-500/15 px-2 py-0.5 text-xs text-pink-500"
+                    >
                         {{ project.category }}
                     </span>
                 </div>
-                <p class="text-sm text-muted-foreground">{{ project.description }}</p>
-                <p class="mt-1 text-xs text-muted-foreground">Updated {{ formatDate(project.updated_at) }}</p>
+                <p class="text-sm text-muted-foreground">
+                    {{ project.description }}
+                </p>
+                <p class="mt-1 text-xs text-muted-foreground">
+                    Updated {{ formatDate(project.updated_at) }}
+                </p>
             </div>
             <div class="flex shrink-0 gap-2">
-                <button class="flex items-center gap-1 rounded-md border px-3 py-1.5 text-sm hover:border-pink-500" @click="startEdit(project)">
+                <button
+                    class="flex items-center gap-1 rounded-md border px-3 py-1.5 text-sm hover:border-pink-500"
+                    @click="startEdit(project)"
+                >
                     <Pencil class="size-4" /> Edit
                 </button>
                 <button

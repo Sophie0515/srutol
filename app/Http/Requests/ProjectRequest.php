@@ -7,7 +7,7 @@ use Illuminate\Foundation\Http\FormRequest;
 
 class ProjectRequest extends FormRequest
 {
-    //OwnerONLY
+    // OwnerONLY
     public function authorize(): bool
     {
         return $this->user() && $this->user()->is_owner;
@@ -21,15 +21,16 @@ class ProjectRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'title'=>['required','string','max:255'],
-            'description'=>['nullable','string'],
-            'category'=>['nullable','string','max:50'],
-            'project_url'=>['nullable','url','max:255'],
+            'title' => ['required', 'string', 'max:255'],
+            'description' => ['nullable', 'string'],
+            'category' => ['nullable', 'string', 'max:50'],
+            'project_url' => ['nullable', 'url', 'max:255'],
         ];
     }
+
     public function messages(): array
     {
-        return[
+        return [
             'title.required' => 'PLEASE ENTER YOUR TITLE',
             'project_url.url' => 'PLEASE ENTER THE VALID URL LINK',
         ];
